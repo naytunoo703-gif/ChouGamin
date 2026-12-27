@@ -1,120 +1,94 @@
 
+  
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
 <title>ChouGaming</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-
-header {
-  background: #151515;
-  padding: 25px;
-  color: #ff2020;
-  font-size: 28px;
-  font-weight: bold;
-  text-shadow: 0 0 15px red;
-  border-bottom: 2px solid red;
-}
-
-.hero {
-  padding: 40px 15px;
-}
-
-.logo {
-  font-size: 55px;
-  margin: 15px;
-}
-
-img {
-  width: 85%;
-  max-width: 350px;
-  border-radius: 15px;
-  box-shadow: 0 0 25px red;
-}
-
-h1 {
-  color: #ff2020;
-  text-shadow: 0 0 12px red;
-}
-
-p {
-  color: #ddd;
-  font-size: 17px;
-}
-
-button {
-  background: #e60000;
-  color: white;
-  padding: 14px 25px;
-  border: none;
-  border-radius: 10px;
-  font-size: 17px;
-  font-weight: bold;
-  margin: 10px;
-  box-shadow: 0 0 15px #ff0000;
-}
-
-a {
-  text-decoration: none;
-}
-
-footer {
-  padding: 25px;
-  color: #888;
-  font-size: 13px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial;text-align:center}
+header{background:#350000;padding:25px;color:#ff3030;font-size:28px;font-weight:bold;border-bottom:3px solid red}
+nav{display:flex;overflow-x:auto;background:#181818;position:sticky;top:0}
+nav button{flex:1;min-width:85px;padding:14px 5px;background:none;color:white;border:0;font-weight:bold}
+nav button.active{background:#d00000}
+main{padding:15px;max-width:650px;margin:auto}
+section{display:none}
+section.show{display:block}
+.hero,.card{background:#191919;border:1px solid #600;padding:20px;margin:15px 0;border-radius:12px}
+.hero{background:linear-gradient(140deg,#520000,#111)}
+h2,h3{color:#ff3030}
+p{line-height:1.6}
+.red{background:#d00000;color:white;padding:12px 20px;border:0;border-radius:8px}
+footer{padding:25px;color:#888}
 </style>
 </head>
-
 <body>
-
-<header>
-CHOU GAMING
-</header>
-
+<header> CHOUGAMING </header>
+<nav>
+<button class="active" onclick="openTab('home',this)">Home</button>
+<button onclick="openTab('hero',this)">Hero Guide</button>
+<button onclick="openTab('rank',this)">Rank Tips</button>
+<button onclick="openTab('news',this)">MLBB News</button>
+</nav>
+<main>
+<section id="home" class="show">
 <div class="hero">
-
-<div class="logo">🎮</div>
-
-<h1>WELCOME TO CHOUGAMING</h1>
-
-<img src="chou.jpg" alt="Chou Gaming">
-
-<p>Welcome to Chou Gaming!</p>
-
-<p>🔥 THE LEGENDARY CHOU PLAYER 🔥</p>
-
-<button onclick="alert('WELCOME CHOU PLAYER!')">
-LET'S GO
-</button>
-
-<br>
-
-<a href="https://www.tiktok.com/@tdsflashch"
-target="_blank">
-<button>FOLLOW ME ON TIKTOK</button>
-</a>
-
+<h2>WELCOME TO CHOUGAMING</h2>
+<p> PLAY  IMPROVE  WIN </p>
+<p>Be the Legend!</p>
 </div>
-
-<footer>
-© 2026 ChouGaming. All Rights Reserved.
-</footer>
-
+<div class="card">
+<h3> CHOU HERO GUIDE</h3>
+<p>Chou ရဲ့ Skill နဲ့ Build လေ့လာကြမယ်။</p>
+<button class="red" onclick="openTab('hero',document.querySelectorAll('nav button')[1])">LET'S GO</button>
+</div>
+</section>
+<section id="hero">
+<h2> CHOU HERO GUIDE</h2>
+<div class="card">
+<h3>Skills</h3>
+<p>Skill 1 - Jeet Kune Do</p>
+<p>Skill 2 - Shunpo</p>
+<p>Ultimate - The Way of Dragon</p>
+</div>
+<div class="card">
+<h3> Build Guide</h3>
+<p>Tough Boots</p>
+<p>Blade of Heptaseas</p>
+<p>Malefic Roar</p>
+<p>Blade of Despair</p>
+<p>Hunter Strike</p>
+<p>Immortality</p>
+</div>
+</section>
+<section id="rank">
+<h2> RANK TIPS</h2>
+<div class="card">
+<p> Map ကို မကြာခဏကြည့်ပါ။</p>
+<p> Team နဲ့ ပူးပေါင်းကစားပါ။</p>
+<p> Turtle နဲ့ Lord ကို ဦးစားပေးပါ။</p>
+<p> ကိုယ့် Role ကို နားလည်ပါ။</p>
+</div>
+</section>
+<section id="news">
+<h2> MLBB NEWS</h2>
+<div class="card">
+<p>MLBB သတင်းအသစ်များကို ဒီနေရာမှာ ဖော်ပြပါမယ်။</p>
+</div>
+</section>
+</main>
+<footer> 2026 CHOUGAMING</footer>
+<script>
+function openTab(id,btn){
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+window.scrollTo(0,0);
+}
+</script>
 </body>
 </html>
